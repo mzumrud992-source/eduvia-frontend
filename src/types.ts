@@ -23,3 +23,13 @@ export interface Teacher {
   city: string;
   lessonFormat: string;
 }
+export interface AdminUser {
+  _id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: Role;
+  approved: boolean;
+  subject?: string;
+  createdAt: string;
+}

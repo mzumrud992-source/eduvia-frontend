@@ -14,6 +14,7 @@ function Header() {
       <nav>
         <Link to="/">Ana səhifə</Link>
         <Link to="/teachers">Müəllimlər</Link>
+        {user?.role === "admin" && <Link to="/admin">Admin paneli</Link>}
         {user ? (
           <Link to="/" onClick={() => dispatch(logout())}>
             Çıxış

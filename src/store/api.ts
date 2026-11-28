@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { RootState } from "./store";
-import type { AuthResponse, Teacher } from "../types";
+import type { AdminUser, AuthResponse, Teacher } from "../types";
 
 export const api = createApi({
   reducerPath: "api",
@@ -12,6 +12,7 @@ export const api = createApi({
       return headers;
     },
   }),
+  tagTypes: ["Users", "Teachers"],
   endpoints: (builder) => ({
     login: builder.mutation<AuthResponse, { email: string; password: string }>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
@@ -21,8 +22,28 @@ export const api = createApi({
     }),
     getTeachers: builder.query<Teacher[], Record<string, string> | void>({
       query: (params) => ({ url: "/teachers", params: params ?? undefined }),
+      providesTags: ["Teachers"],
+    }),
+    getUsers: builder.query<AdminUser[], void>({
+      query: () => "/admin/users",
+      providesTags: ["Users"],
+    }),
+    approveTeacher: builder.mutation<AdminUser, string>({
+      query: (id) => ({ url: `/admin/teachers/${id}/approve`, method: "PATCH" }),
+      invalidatesTags: ["Users", "Teachers"],
+    }),
+    deleteUser: builder.mutation<{ message: string }, string>({
+      query: (id) => ({ url: `/admin/users/${id}`, method: "DELETE" }),
+      invalidatesTags: ["Users", "Teachers"],
     }),
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useGetTeachersQuery } = api;
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useGetTeachersQuery,
+  useGetUsersQuery,
+  useApproveTeacherMutation,
+  useDeleteUserMutation,
+} = api;
