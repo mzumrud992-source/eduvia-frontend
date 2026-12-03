@@ -24,6 +24,10 @@ export const api = createApi({
       query: (params) => ({ url: "/teachers", params: params ?? undefined }),
       providesTags: ["Teachers"],
     }),
+    getTeacher: builder.query<Teacher, string>({
+      query: (id) => `/teachers/${id}`,
+      providesTags: ["Teachers"],
+    }),
     getUsers: builder.query<AdminUser[], void>({
       query: () => "/admin/users",
       providesTags: ["Users"],
@@ -43,6 +47,7 @@ export const {
   useLoginMutation,
   useRegisterMutation,
   useGetTeachersQuery,
+  useGetTeacherQuery,
   useGetUsersQuery,
   useApproveTeacherMutation,
   useDeleteUserMutation,

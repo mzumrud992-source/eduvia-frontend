@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useGetTeachersQuery } from "../store/api";
+import { Link } from "react-router-dom";
 
 function Teachers() {
   const [form, setForm] = useState({ subject: "", city: "", maxPrice: "" });
@@ -82,17 +83,30 @@ function Teachers() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {teachers?.map((t) => (
-          <div key={t._id} className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/5">
-            <h3 className="text-lg font-semibold text-emerald-900">{t.name}</h3>
+          <div
+            key={t._id}
+            className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/5"
+          >
+            <h3 className="text-lg font-semibold text-emerald-900">
+              <Link to={`/teachers/${t._id}`} className="hover:underline">
+                {t.name}
+              </Link>
+            </h3>
             <p className="mb-3 text-emerald-700">{t.subject}</p>
 
             <ul className="space-y-1 text-sm text-gray-700">
-              <li>🎓 {t.university} ({t.degree})</li>
+              <li>
+                🎓 {t.university} ({t.degree})
+              </li>
               <li>⏱ Təcrübə: {t.experience}</li>
-              <li>📍 {t.city} · {t.lessonFormat}</li>
+              <li>
+                📍 {t.city} · {t.lessonFormat}
+              </li>
             </ul>
 
-            <p className="mt-4 text-xl font-bold text-emerald-900">{t.price} AZN</p>
+            <p className="mt-4 text-xl font-bold text-emerald-900">
+              {t.price} AZN
+            </p>
           </div>
         ))}
       </div>
