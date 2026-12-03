@@ -10,6 +10,9 @@ import {
 } from "@/components/ui/card";
 import { useLoginMutation } from "../../store/api";
 import { setCredentials } from "../../store/authSlice";
+import { useSelector } from "react-redux";
+import { Navigate } from "react-router-dom";
+import type { RootState } from "../../store/store";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -33,6 +36,8 @@ function Login() {
       setError(message ?? "Xəta baş verdi");
     }
   };
+  const user = useSelector((s: RootState) => s.auth.user);
+  if (user) return <Navigate to="/" replace />;
 
   return (
     <div className="min-h-screen bg-[#F8FAF5] flex items-center justify-center p-6">

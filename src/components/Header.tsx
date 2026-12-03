@@ -21,7 +21,10 @@ function Header() {
             Çıxış
           </Link>
         ) : (
-          <Link to="/login">Daxil ol</Link>
+          <>
+            <Link to="/register">Qeydiyyat</Link>
+            <Link to="/login">Daxil ol</Link>
+          </>
         )}
       </nav>
     </header>
