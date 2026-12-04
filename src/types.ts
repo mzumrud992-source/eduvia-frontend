@@ -22,7 +22,9 @@ export interface Teacher {
   price: number;
   city: string;
   lessonFormat: string;
+  photo?: string;
 }
+
 export interface AdminUser {
   _id: string;
   name: string;
@@ -32,4 +34,12 @@ export interface AdminUser {
   approved: boolean;
   subject?: string;
   createdAt: string;
+}
+
+export interface MeResponse {
+  _id: string;
+  name: string;
+  email: string;
+  role: Role;
+  photo?: string;
 }

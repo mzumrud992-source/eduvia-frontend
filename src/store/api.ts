@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { RootState } from "./store";
-import type { AdminUser, AuthResponse, Teacher } from "../types";
+import type { AdminUser, AuthResponse, MeResponse, Teacher } from "../types";
 
 export const api = createApi({
   reducerPath: "api",
@@ -12,13 +12,21 @@ export const api = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Users", "Teachers"],
+  tagTypes: ["Users", "Teachers", "Me"],
   endpoints: (builder) => ({
     login: builder.mutation<AuthResponse, { email: string; password: string }>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
     }),
     register: builder.mutation<AuthResponse, Record<string, unknown>>({
       query: (body) => ({ url: "/auth/register", method: "POST", body }),
+    }),
+    getMe: builder.query<MeResponse, void>({
+      query: () => "/auth/me",
+      providesTags: ["Me"],
+    }),
+    updatePhoto: builder.mutation<{ photo: string }, string>({
+      query: (photo) => ({ url: "/profile/photo", method: "PATCH", body: { photo } }),
+      invalidatesTags: ["Me", "Teachers"],
     }),
     getTeachers: builder.query<Teacher[], Record<string, string> | void>({
       query: (params) => ({ url: "/teachers", params: params ?? undefined }),
@@ -46,6 +54,8 @@ export const api = createApi({
 export const {
   useLoginMutation,
   useRegisterMutation,
+  useGetMeQuery,
+  useUpdatePhotoMutation,
   useGetTeachersQuery,
   useGetTeacherQuery,
   useGetUsersQuery,

@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useRegisterMutation } from "../../store/api";
 import { setCredentials } from "../../store/authSlice";
+import { resizeImage } from "../../lib/image";
 
 const initialData = {
   name: "",
@@ -68,6 +69,8 @@ function TeacherForm() {
   const [formData, setFormData] = useState<FormData>(initialData);
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState("");
+  const [photo, setPhoto] = useState("");
+  const [photoError, setPhotoError] = useState("");
 
   const [register, { isLoading }] = useRegisterMutation();
   const dispatch = useDispatch();
@@ -82,6 +85,18 @@ function TeacherForm() {
     setServerError("");
   };
 
+  const handlePhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPhotoError("");
+    try {
+      setPhoto(await resizeImage(file));
+    } catch (err) {
+      setPhoto("");
+      setPhotoError((err as Error).message);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -94,6 +109,7 @@ function TeacherForm() {
         role: "teacher",
         ...formData,
         price: Number(formData.price),
+        photo: photo || undefined,
       }).unwrap();
       dispatch(setCredentials(res));
       navigate("/");
@@ -152,6 +168,24 @@ function TeacherForm() {
             {errors[f.name] && <p className="text-sm text-red-500">{errors[f.name]}</p>}
           </div>
         ))}
+
+        <div>
+          <label className="mb-1 block text-sm text-gray-600">Şəkil (istəyə bağlı)</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handlePhoto}
+            className="w-full rounded-lg border p-3"
+          />
+          {photo && (
+            <img
+              src={photo}
+              alt="Önizləmə"
+              className="mt-2 h-20 w-20 rounded-full object-cover"
+            />
+          )}
+          {photoError && <p className="text-sm text-red-500">{photoError}</p>}
+        </div>
 
         {serverError && <p className="text-sm text-red-500">{serverError}</p>}
 

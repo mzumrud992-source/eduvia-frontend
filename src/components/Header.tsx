@@ -10,7 +10,7 @@ function Header() {
 
   return (
     <header>
-      <h1>EduVia</h1>
+      <h1>DərsTap</h1>
       <nav>
         <Link to="/">Ana səhifə</Link>
         <Link to="/teachers">Müəllimlər</Link>

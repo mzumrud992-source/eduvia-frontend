@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { useGetTeacherQuery } from "../store/api";
+import Avatar from "./Avatar";
 
 function TeacherProfile() {
   const { id } = useParams<{ id: string }>();
@@ -36,8 +37,13 @@ function TeacherProfile() {
       </Link>
 
       <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-        <h2 className="text-2xl font-bold text-emerald-900">{teacher.name}</h2>
-        <p className="mb-6 text-emerald-700">{teacher.subject} müəllimi</p>
+        <div className="mb-6 flex items-center gap-4">
+          <Avatar name={teacher.name} photo={teacher.photo} size={96} />
+          <div>
+            <h2 className="text-2xl font-bold text-emerald-900">{teacher.name}</h2>
+            <p className="text-emerald-700">{teacher.subject} müəllimi</p>
+          </div>
+        </div>
 
         <dl className="space-y-3">
           {rows.map(([label, value]) => (

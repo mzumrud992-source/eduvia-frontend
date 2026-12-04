@@ -19,7 +19,7 @@ function Register() {
       <Card className="w-full max-w-lg">
         <CardHeader>
           <CardTitle className="text-2xl text-emerald-900">
-            EduVia
+            DərsTap
           </CardTitle>
           <CardDescription>
             Öyrənmə yoluna bizimlə başla!
