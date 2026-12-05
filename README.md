@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# DərsTap
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+DərsTap şagirdlərin uyğun qiymətə müəllim tapmasına və müəllimlərin şagirdlərə görünməsinə kömək edən veb platformadır. Layihə diplom işi kimi hazırlanıb.
 
-Currently, two official plugins are available:
+## Əsas funksionallıqlar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Qeydiyyat və giriş (şagird və müəllim üçün ayrı formalar, JWT ilə)
+- Üç rol: **şagird**, **müəllim**, **admin**
+- Müəllimlər siyahısı: fənn, şəhər və maksimum qiymətə görə axtarış
+- Müəllim profil səhifəsi və müəllimin öz şəklini yükləməsi
+- Admin paneli: istifadəçilərin siyahısı, müəllimin təsdiqi, istifadəçinin silinməsi
+- Admin səlahiyyətləri həm frontend-də, həm backend-də (rol yoxlaması ilə) qorunur
 
-## React Compiler
+## Texnologiyalar
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+React, TypeScript, Tailwind CSS, shadcn/ui, Redux Toolkit, RTK Query, React Router, Vite
 
-## Expanding the ESLint configuration
+## Linklər
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Sayt (Vercel): https://eduvia-frontend-nu.vercel.app
+- Backend (Render): https://eduvia-backend-ckon.onrender.com
+- Frontend repo: https://github.com/mzumrud992-source/eduvia-frontend
+- Backend repo: https://github.com/mzumrud992-source/eduvia-backend
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Qeyd: backend ödənişsiz planda işləyir, uzun müddət sorğu olmayanda yatır. İlk açılış 30-60 saniyə çəkə bilər.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Admin hesabının giriş məlumatları təhvil materiallarında ayrıca təqdim olunur.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Lokal işə salmaq
 
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Layihənin kökündə `.env` faylı yaradın:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```
+VITE_API_URL=http://localhost:5000/api
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Backend ayrı repo-dadır (`eduvia-backend`) və lokal olaraq `http://localhost:5000` ünvanında işləməlidir.
 
+## Quruluş
+
+```
+src/
+  components/   səhifələr və komponentlər (Home, Teachers, Admin, ...)
+  components/forms/   Login, Register, StudentForm, TeacherForm
+  store/        Redux store, auth slice, RTK Query API
+  lib/          köməkçi funksiyalar (şəkil kiçildilməsi)
 ```

@@ -42,4 +42,6 @@ export interface MeResponse {
   email: string;
   role: Role;
   photo?: string;
+  phone: string;
+  email: string;
 }

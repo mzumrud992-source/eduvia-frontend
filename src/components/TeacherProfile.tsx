@@ -1,11 +1,19 @@
 import { Link, useParams } from "react-router-dom";
-import { useGetTeacherQuery } from "../store/api";
+import { useSelector } from "react-redux";
+import type { RootState } from "../store/store";
+import { useGetTeacherContactQuery, useGetTeacherQuery } from "../store/api";
 import Avatar from "./Avatar";
 
 function TeacherProfile() {
   const { id } = useParams<{ id: string }>();
+  const user = useSelector((s: RootState) => s.auth.user);
+  const canSeeContact = user?.role === "student" || user?.role === "admin";
+
   const { data: teacher, isLoading, isError } = useGetTeacherQuery(id ?? "", {
     skip: !id,
+  });
+  const { data: contact, isError: contactError } = useGetTeacherContactQuery(id ?? "", {
+    skip: !id || !canSeeContact,
   });
 
   if (isLoading) return <p className="p-6">Yüklənir...</p>;
@@ -29,6 +37,48 @@ function TeacherProfile() {
     ["Şəhər", teacher.city],
     ["Dərs formatı", teacher.lessonFormat],
   ];
+
+  let contactBlock;
+  if (canSeeContact && contact) {
+    contactBlock = (
+      <div className="space-y-1 text-sm">
+        <p>
+          📞{" "}
+          <a href={`tel:${contact.phone}`} className="text-emerald-800 underline">
+            {contact.phone}
+          </a>
+        </p>
+        <p>
+          ✉️{" "}
+          <a href={`mailto:${contact.email}`} className="text-emerald-800 underline">
+            {contact.email}
+          </a>
+        </p>
+      </div>
+    );
+  } else if (canSeeContact && contactError) {
+    contactBlock = <p className="text-sm text-red-500">Əlaqə məlumatı yüklənmədi</p>;
+  } else if (canSeeContact) {
+    contactBlock = <p className="text-sm text-gray-600">Yüklənir...</p>;
+  } else if (user) {
+    contactBlock = (
+      <p className="text-sm text-gray-600">Əlaqə məlumatı yalnız şagirdlər üçün görünür.</p>
+    );
+  } else {
+    contactBlock = (
+      <p className="text-sm text-gray-700">
+        Əlaqə məlumatını görmək üçün{" "}
+        <Link to="/login" className="text-emerald-800 underline">
+          daxil ol
+        </Link>{" "}
+        və ya{" "}
+        <Link to="/register" className="text-emerald-800 underline">
+          qeydiyyatdan keç
+        </Link>
+        .
+      </p>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-2xl p-6">
@@ -58,6 +108,11 @@ function TeacherProfile() {
           {teacher.price} AZN
           <span className="ml-1 text-base font-normal text-gray-600">/ dərs</span>
         </p>
+
+        <div className="mt-6 rounded-lg bg-emerald-50 p-4">
+          <h3 className="mb-2 font-semibold text-emerald-900">Əlaqə</h3>
+          {contactBlock}
+        </div>
       </div>
     </div>
   );

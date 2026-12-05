@@ -1,6 +1,12 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { RootState } from "./store";
-import type { AdminUser, AuthResponse, MeResponse, Teacher } from "../types";
+import type {
+  AdminUser,
+  AuthResponse,
+  MeResponse,
+  Teacher,
+  TeacherContact,
+} from "../types";
 
 export const api = createApi({
   reducerPath: "api",
@@ -36,6 +42,9 @@ export const api = createApi({
       query: (id) => `/teachers/${id}`,
       providesTags: ["Teachers"],
     }),
+    getTeacherContact: builder.query<TeacherContact, string>({
+      query: (id) => `/teachers/${id}/contact`,
+    }),
     getUsers: builder.query<AdminUser[], void>({
       query: () => "/admin/users",
       providesTags: ["Users"],
@@ -58,6 +67,7 @@ export const {
   useUpdatePhotoMutation,
   useGetTeachersQuery,
   useGetTeacherQuery,
+  useGetTeacherContactQuery,
   useGetUsersQuery,
   useApproveTeacherMutation,
   useDeleteUserMutation,
