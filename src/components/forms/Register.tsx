@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import {
   Card,
@@ -15,15 +14,12 @@ function Register() {
   const [role, setRole] = useState("student");
 
   return (
-    <div className="min-h-screen bg-[#F8FAF5] flex items-center justify-center p-6">
+    <div className="flex min-h-[70vh] items-center justify-center p-6">
+      {" "}
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle className="text-2xl text-emerald-900">
-            DərsTap
-          </CardTitle>
-          <CardDescription>
-            Öyrənmə yoluna bizimlə başla!
-          </CardDescription>
+          <CardTitle className="text-2xl text-emerald-900">DərsTap</CardTitle>
+          <CardDescription>Öyrənmə yoluna bizimlə başla!</CardDescription>
         </CardHeader>
 
         <CardContent>
@@ -53,11 +49,7 @@ function Register() {
             </label>
           </div>
 
-          {role === "student" ? (
-            <StudentForm />
-          ) : (
-            <TeacherForm />
-          )}
+          {role === "student" ? <StudentForm /> : <TeacherForm />}
         </CardContent>
       </Card>
     </div>

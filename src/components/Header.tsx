@@ -10,12 +10,15 @@ function Header() {
 
   return (
     <header>
-      <h1>DərsTap</h1>
+      <Link to="/" className="brand">
+        DərsTap
+      </Link>
       <nav>
         <Link to="/">Ana səhifə</Link>
         <Link to="/teachers">Müəllimlər</Link>
-        {user && <span className="text-emerald-900">{user.name}</span>}
         {user?.role === "admin" && <Link to="/admin">Admin paneli</Link>}
+        {user?.role === "teacher" && <Link to="/profile">Profilim</Link>}
+        {user && <span className="user-name">{user.name}</span>}
         {user ? (
           <Link to="/" onClick={() => dispatch(logout())}>
             Çıxış
