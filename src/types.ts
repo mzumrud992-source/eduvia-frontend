@@ -42,6 +42,9 @@ export interface MeResponse {
   email: string;
   role: Role;
   photo?: string;
+}
+
+export interface TeacherContact {
   phone: string;
   email: string;
 }
