@@ -53,6 +53,10 @@ export const api = createApi({
       query: (id) => ({ url: `/admin/teachers/${id}/approve`, method: "PATCH" }),
       invalidatesTags: ["Users", "Teachers"],
     }),
+    unapproveTeacher: builder.mutation<AdminUser, string>({
+      query: (id) => ({ url: `/admin/teachers/${id}/unapprove`, method: "PATCH" }),
+      invalidatesTags: ["Users", "Teachers"],
+    }),
     deleteUser: builder.mutation<{ message: string }, string>({
       query: (id) => ({ url: `/admin/users/${id}`, method: "DELETE" }),
       invalidatesTags: ["Users", "Teachers"],
@@ -70,5 +74,6 @@ export const {
   useGetTeacherContactQuery,
   useGetUsersQuery,
   useApproveTeacherMutation,
+  useUnapproveTeacherMutation,
   useDeleteUserMutation,
 } = api;
