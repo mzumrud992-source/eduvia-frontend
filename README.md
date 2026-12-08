@@ -1,6 +1,6 @@
-# DərsTap
+# ŞəbəkəTəhsil
 
-DərsTap şagirdlərin uyğun qiymətə müəllim tapmasına və müəllimlərin şagirdlərə görünməsinə kömək edən veb platformadır. Layihə diplom işi kimi hazırlanıb.
+Şəbəkə Təhsil şagirdlərin uyğun qiymətə müəllim tapmasına və müəllimlərin şagirdlərə görünməsinə kömək edən veb platformadır. Layihə diplom işi kimi hazırlanıb.
 
 ## Əsas funksionallıqlar
 

@@ -43,7 +43,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
-      <footer className="py-8 text-center text-sm text-gray-500">© 2026 DərsTap</footer>
+      <footer className="py-8 text-center text-sm text-gray-500">© 2026 ŞəbəkəTəhsil</footer>
     </div>
   );
 }

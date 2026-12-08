@@ -20,7 +20,7 @@ function Home() {
       <section className="rounded-2xl bg-emerald-900 px-6 py-14 text-center text-white sm:px-12">
         <h2 className="text-3xl font-bold sm:text-4xl">Sənə uyğun müəllimi tap</h2>
         <p className="mx-auto mt-4 max-w-xl text-emerald-100">
-          DərsTap şagirdləri və müəllimləri bir araya gətirir. Fənni, şəhəri və qiyməti seç,
+          ŞƏBƏKƏ TƏHSİL şagirdləri və müəllimləri bir araya gətirir. Fənni, şəhəri və qiyməti seç,
           sənə uyğun müəllimi gör.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

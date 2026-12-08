@@ -18,8 +18,8 @@ function Register() {
       {" "}
       <Card className="w-full max-w-lg">
         <CardHeader>
-          <CardTitle className="text-2xl text-emerald-900">DərsTap</CardTitle>
-          <CardDescription>Öyrənmə yoluna bizimlə başla!</CardDescription>
+          <CardTitle className="text-2xl text-emerald-900">Şəbəkə Təhsil</CardTitle>
+          <CardDescription>Öyrənmə və öyrətmə yoluna bizimlə başla!</CardDescription>
         </CardHeader>
 
         <CardContent>

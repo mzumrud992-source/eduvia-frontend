@@ -11,7 +11,7 @@ function Header() {
   return (
     <header>
       <Link to="/" className="brand">
-        DərsTap
+        Şəbəkə Təhsil
       </Link>
       <nav>
         <Link to="/">Ana səhifə</Link>

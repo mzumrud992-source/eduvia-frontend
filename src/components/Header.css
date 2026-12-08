@@ -3,15 +3,20 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 20px 40px;
-  background-color: #ffffff;
   margin: 20px;
+  border-radius: 16px;
+  background-color: #064e3b;
+  background-image: url("/sheke.svg");
+  background-size: 60px 60px;
+  box-shadow: 0 2px 10px rgba(6, 78, 59, 0.25);
 }
 
 .brand {
   text-decoration: none;
-  color: #064e3b;
+  color: #ffffff;
   font-size: 22px;
   font-weight: 700;
+  letter-spacing: 0.3px;
 }
 
 nav {
@@ -22,20 +27,30 @@ nav {
 
 nav a {
   text-decoration: none;
-  color: #064e3b;
+  color: #ffffff;
   font-size: 16px;
 }
 
+nav a:hover {
+  color: #f5c26b;
+}
+
 nav .user-name {
-  color: #064e3b;
+  color: #f5c26b;
   font-weight: 500;
 }
 
 nav a:last-child {
-  background-color: #064e3b;
-  color: white;
+  background-color: #ffffff;
+  color: #064e3b;
   padding: 10px 20px;
   border-radius: 8px;
+  font-weight: 500;
+}
+
+nav a:last-child:hover {
+  background-color: #f5c26b;
+  color: #064e3b;
 }
 
 @media (max-width: 640px) {
